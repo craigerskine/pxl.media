@@ -5,6 +5,6 @@ tags:
 physical: false
 digital: true
 guide: false
-pending: true
+pending: false
 date: 2026-11-05
 ---
