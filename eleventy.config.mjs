@@ -4,7 +4,7 @@ import * as esbuild from 'esbuild-wasm';
 import markdownIt from 'markdown-it';
 import markdownItAttrs from 'markdown-it-attrs';
 import recentChanges from 'eleventy-plugin-recent-changes';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 export default function (eleventyConfig) {
 
