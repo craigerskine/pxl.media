@@ -75,26 +75,30 @@ injectGlobal`
     [data-tippy-root] { @apply max-w-[calc(100vw-10px)]; }
     .btn {
       @apply
-        border-0
-        px-3
-        h-11
-        text-xs
-        font-bold
-        uppercase
+        [--btn-shadow:inset_0_1px_0_0_color-mix(in_oklab,currentColor_10%,transparent),0_0_0_1px_rgba(0,0,0,.5)]
+        px-[1em]
+        min-w-[2.75rem]
+        min-h-[2.75rem]
+        bg-white/5
+        bg-gradient-to-b
+        from-white/5
+        font-semibold
         inline-flex
         items-center
         justify-center
-        gap-2
+        gap-1.5
+        relative
         cursor-pointer
+        rounded
+        shadow-[var(--btn-shadow)]
+        [corner-shape:squircle]
         transition
-        [&:hover,&[aria-pressed=true]]:(bg-base-500/20 text-base-300 shadow-solid)
-        [&:active]:[translate:.5px_.5px];
-        &:where(.btn-square) {
-          @apply p-0 aspect-square;
-          & iconify-icon {
-            @apply text-xl;
-          }
-        }
+        [&:hover,&[aria-pressed=true]]:(bg-white/5 text-base-200)
+        before:(pointer-events-none absolute inset-0 rounded-[inherit] [corner-shape:inherit] border border-transparent bg-gradient-to-r from-white/5 via-white/20 to-white/5 [mask:linear-gradient(white_0_0)_padding-box_exclude,linear-gradient(white_0_0)])
+        [&:where(.btn-quiet)]:(bg-transparent from-white/0 shadow-none before:opacity-0 [&:hover,&[aria-pressed=true]]:(from-white/5 shadow-[var(--btn-shadow)] before:opacity-100))
+        [&:where(.btn-square,.btn-circle)]:(p-0 text-xl)
+        [&:where(.btn-circle)]:rounded-full
+      ;
     }
     .tippy-box { @apply bg-base-950 text-(base-400 xs) font-semibold relative outline-(& 1 base-950/75 offset-2) opacity-100 scale-100 motion-safe:(transition); }
     .tippy-box[data-placement^="top"] > .tippy-arrow { @apply bottom-0 before:(bottom-[-7px] left-0 border-(t-[8px] r-[8px] b-0 l-[8px] t-[initial])) origin-top; }
