@@ -69,33 +69,37 @@ injectGlobal`
   :root {
     --shadow-outline: inset 0 1px 0 0 color-mix(in oklab, currentColor 10%, transparent), 0 0 0 1px rgba(0,0,0,.75);
     --shadow-surface: 0 4px 10px rgba(0,0,0,.25);
-    --shadow-btn: inset 0 1px 0 rgba(255,255,255,.1);
+    --shadow-btn: inset 0 1px 0 rgba(255,255,255,.03);
     --ease-bounce: linear( 0, 0.004, 0.016, 0.035, 0.062, 0.098, 0.141 11.4%, 0.25, 0.39, 0.562, 0.764, 1 30.3%, 0.847 34.8%, 0.787, 0.737, 0.699, 0.672, 0.655, 0.65, 0.656, 0.672, 0.699, 0.738, 0.787, 0.847 61.7%, 1 66.2%, 0.946, 0.908, 0.885 74.2%, 0.879, 0.878, 0.879, 0.885 79.5%, 0.908, 0.946, 1 87.4%, 0.981, 0.968, 0.96, 0.957, 0.96, 0.968, 0.981, 1);
   }
   @layer base {
     :focus-visible { @apply outline-(& 2 current offset-1) rounded-sm; }
     .tippy-box[data-state="hidden"] { @apply opacity-0 scale-90; }
     [data-tippy-root] { @apply max-w-[calc(100vw-10px)]; }
+    .surface {
+      @apply
+        bg-surface/30
+        bg-gradient-to-b
+        from-white/5
+        relative
+        [corner-shape:squircle]
+        shadow-[var(--shadow-btn),var(--shadow-outline),var(--shadow-surface)]
+        before:(content-[''] pointer-events-none absolute inset-0 rounded-[inherit] [corner-shape:inherit] border border-transparent bg-gradient-to-r from-white/5 via-white/20 to-white/5 [mask:linear-gradient(white_0_0)_padding-box_exclude,linear-gradient(white_0_0)])
+      ;
+    }
     .btn {
       @apply
         px-[1em]
         min-w-[2.75rem]
         min-h-[2.75rem]
-        bg-white/5
-        bg-gradient-to-b
-        from-white/5
         font-semibold
         inline-flex
         items-center
         justify-center
         gap-1.5
-        relative
         cursor-pointer
-        rounded-sm
-        [corner-shape:squircle]
-        shadow-[var(--shadow-btn),var(--shadow-outline)]
+        rounded-lg
         transition
-        before:(content-[''] pointer-events-none absolute inset-0 rounded-[inherit] [corner-shape:inherit] border border-transparent bg-gradient-to-r from-white/5 via-white/20 to-white/5 [mask:linear-gradient(white_0_0)_padding-box_exclude,linear-gradient(white_0_0)])
         [&:hover,&[aria-pressed=true]]:(bg-white/5 text-base-200)
         [&:where(.btn-quiet)]:(bg-transparent from-white/0 shadow-none before:opacity-0 [&:hover,&[aria-pressed=true]]:(from-white/5 shadow-[var(--shadow-btn),var(--shadow-outline)] before:opacity-100))
         [&:where(.btn-square,.btn-circle)]:(p-0 text-xl)

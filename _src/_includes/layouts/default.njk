@@ -59,7 +59,7 @@
             <ul class="text-base shrink-0 flex items-center justify-center gap-2 md:(justify-end)">
               {%- for nav in site.footer.nav %}
               <li>
-                <a href="{{ nav.url }}" x-tooltip="'{{ nav.title }}'" class="btn btn-square btn-quiet" aria-label="{{ nav.title }}">
+                <a href="{{ nav.url }}" x-tooltip="'{{ nav.title }}'" class="surface btn btn-square btn-quiet" aria-label="{{ nav.title }}">
                   <iconify-icon icon="{{ nav.ico }}" noobserver></iconify-icon>
                 </a>
               </li>
@@ -104,7 +104,7 @@
                 if (this.raf) cancelAnimationFrame(this.raf)
               }
             }"
-            class="h-full w-full text-base-950/25 fill-current pointer-events-none absolute inset-0 [&>rect]:(w-full h-full)"
+            class="h-full w-full text-base-950/25 fill-current pointer-events-none absolute inset-0 [&>rect]:(w-full h-full) rounded-3xl [corner-shape:squircle]"
             aria-hidden="true"
           >
             <defs>

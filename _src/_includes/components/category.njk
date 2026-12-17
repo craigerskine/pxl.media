@@ -1,7 +1,7 @@
 {%- macro category(title,subtext,url,bg_color='white/5',bg_img,fg_img,fg_ico,ico,svg_title) %}
   <li class="mx-auto lg:mx-0 w-full max-w-xs flex transition">
     <div class="category {{- ' group' if url }} mb-12 mx-4 pb-1 w-full flex flex-col relative motion-safe:transition [&:has(a:hover)]:(text-white)">
-      <div class="category-logo mb-1 p-4 flex items-center relative overflow-hidden {%- if url %} bg-(surface/30 center contain no-repeat) text-base-400 relative rounded-xl [corner-shape:squircle] shadow-[var(--shadow-btn),var(--shadow-outline),var(--shadow-surface)] before:(content-[''] pointer-events-none absolute inset-0 rounded-[inherit] [corner-shape:inherit] border border-transparent bg-gradient-to-r from-white/5 via-white/20 to-white/5 [mask:linear-gradient(white_0_0)_padding-box_exclude,linear-gradient(white_0_0)]) transition group-hover:(text-white){% else %}{% endif %}{%- if bg_img %} h-32{% endif %}">
+      <div class="category-logo mb-1 p-4 flex items-center relative overflow-hidden {%- if url %} surface bg-(center contain no-repeat) text-base-400 relative rounded-xl transition group-hover:(text-white){% else %}{% endif %}{%- if bg_img %} h-32{% endif %}">
         <b class="ui-hover absolute inset-0 opacity-0 pointer-events-none scale-50 motion-safe:(transition ease-in-out) group-hover:(bg-brand-500/20 opacity-100 scale-100)" aria-hidden="true"></b>
         {%- if bg_img %}
           <img src="{{ bg_img }}" alt="{{ title }}" class="border-(b-2 black/40) w-full h-full bg-gradient-to-t from-base-950/25 via-transparent absolute inset-0 object-center object-contain pointer-events-none rounded-xl [corner-shape:squircle]" />
