@@ -67,6 +67,9 @@ install({
 });
 injectGlobal`
   :root {
+    --shadow-outline: inset 0 1px 0 0 color-mix(in oklab, currentColor 10%, transparent), 0 0 0 1px rgba(0,0,0,.75);
+    --shadow-surface: 0 4px 10px rgba(0,0,0,.25);
+    --shadow-btn: inset 0 1px 0 rgba(255,255,255,.1);
     --ease-bounce: linear( 0, 0.004, 0.016, 0.035, 0.062, 0.098, 0.141 11.4%, 0.25, 0.39, 0.562, 0.764, 1 30.3%, 0.847 34.8%, 0.787, 0.737, 0.699, 0.672, 0.655, 0.65, 0.656, 0.672, 0.699, 0.738, 0.787, 0.847 61.7%, 1 66.2%, 0.946, 0.908, 0.885 74.2%, 0.879, 0.878, 0.879, 0.885 79.5%, 0.908, 0.946, 1 87.4%, 0.981, 0.968, 0.96, 0.957, 0.96, 0.968, 0.981, 1);
   }
   @layer base {
@@ -75,7 +78,6 @@ injectGlobal`
     [data-tippy-root] { @apply max-w-[calc(100vw-10px)]; }
     .btn {
       @apply
-        [--btn-shadow:inset_0_1px_0_0_color-mix(in_oklab,currentColor_10%,transparent),0_0_0_1px_rgba(0,0,0,.5)]
         px-[1em]
         min-w-[2.75rem]
         min-h-[2.75rem]
@@ -89,15 +91,16 @@ injectGlobal`
         gap-1.5
         relative
         cursor-pointer
-        rounded
-        shadow-[var(--btn-shadow)]
+        rounded-sm
         [corner-shape:squircle]
+        shadow-[var(--shadow-btn),var(--shadow-outline)]
         transition
+        before:(content-[''] pointer-events-none absolute inset-0 rounded-[inherit] [corner-shape:inherit] border border-transparent bg-gradient-to-r from-white/5 via-white/20 to-white/5 [mask:linear-gradient(white_0_0)_padding-box_exclude,linear-gradient(white_0_0)])
         [&:hover,&[aria-pressed=true]]:(bg-white/5 text-base-200)
-        before:(pointer-events-none absolute inset-0 rounded-[inherit] [corner-shape:inherit] border border-transparent bg-gradient-to-r from-white/5 via-white/20 to-white/5 [mask:linear-gradient(white_0_0)_padding-box_exclude,linear-gradient(white_0_0)])
-        [&:where(.btn-quiet)]:(bg-transparent from-white/0 shadow-none before:opacity-0 [&:hover,&[aria-pressed=true]]:(from-white/5 shadow-[var(--btn-shadow)] before:opacity-100))
+        [&:where(.btn-quiet)]:(bg-transparent from-white/0 shadow-none before:opacity-0 [&:hover,&[aria-pressed=true]]:(from-white/5 shadow-[var(--shadow-btn),var(--shadow-outline)] before:opacity-100))
         [&:where(.btn-square,.btn-circle)]:(p-0 text-xl)
         [&:where(.btn-circle)]:rounded-full
+        [&:where([disabled],.btn-disabled)]:(pointer-events-none opacity-50)
       ;
     }
     .tippy-box { @apply bg-base-950 text-(base-400 xs) font-semibold relative outline-(& 1 base-950/75 offset-2) opacity-100 scale-100 motion-safe:(transition); }
