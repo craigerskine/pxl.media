@@ -31,8 +31,13 @@ install({
           950: '#09090B',
         }
 
+        const brand = {
+          ...theme('colors.rose'),
+          950: '#4D0218',
+        }
+
         return {
-          brand: theme('colors.red'),
+          brand,
           base,
           surface: base[900],
         }
@@ -74,9 +79,7 @@ injectGlobal`
     --ease-bounce: linear( 0, 0.004, 0.016, 0.035, 0.062, 0.098, 0.141 11.4%, 0.25, 0.39, 0.562, 0.764, 1 30.3%, 0.847 34.8%, 0.787, 0.737, 0.699, 0.672, 0.655, 0.65, 0.656, 0.672, 0.699, 0.738, 0.787, 0.847 61.7%, 1 66.2%, 0.946, 0.908, 0.885 74.2%, 0.879, 0.878, 0.879, 0.885 79.5%, 0.908, 0.946, 1 87.4%, 0.981, 0.968, 0.96, 0.957, 0.96, 0.968, 0.981, 1);
   }
   @layer base {
-    :focus-visible { @apply outline-(& 2 current offset-1) rounded-sm; }
-    .tippy-box[data-state="hidden"] { @apply opacity-0 scale-90; }
-    [data-tippy-root] { @apply max-w-[calc(100vw-10px)]; }
+    :focus-visible { @apply outline-(& 2 current offset-1) rounded-sm [corner-shape:squircle]; }
     .surface {
       @apply
         bg-surface/30
@@ -116,12 +119,23 @@ injectGlobal`
         [&:where([disabled],.btn-disabled)]:(pointer-events-none opacity-50)
       ;
     }
-    .tippy-box { @apply bg-base-950 text-(base-400 xs) font-semibold relative outline-(& 1 base-950/75 offset-2) opacity-100 scale-100 motion-safe:(transition); }
-    .tippy-box[data-placement^="top"] > .tippy-arrow { @apply bottom-0 before:(bottom-[-7px] left-0 border-(t-[8px] r-[8px] b-0 l-[8px] t-[initial])) origin-top; }
-    .tippy-box[data-placement^="bottom"] > .tippy-arrow { @apply top-0 before:(top-[-7px] left-0 border-(t-0 r-[8px] b-[8px] l-[8px] b-[initial])) origin-bottom; }
-    .tippy-box[data-placement^="left"] > .tippy-arrow {@apply right-0 before:(right-[-7px] border-(t-[8px] r-0 b-[8px] l-[8px] l-[initial])) origin-left; }
-    .tippy-box[data-placement^="right"] > .tippy-arrow { @apply left-0 before:(left-[-7px] border-(t-[8px] r-[8px] b-[8px] l-0 r-[initial]) origin-right); }
-    .tippy-arrow { @apply w-4 h-4 text-base-950 absolute before:(content-[''] absolute border-(transparent solid)); }
+    .tippy-box[data-state="hidden"] { @apply opacity-0 scale-90 translate-y-2; }
+    [data-tippy-root] { @apply max-w-[calc(100vw-10px)]; }
+    .tippy-box {
+      @apply
+        bg-brand-950/90
+        text-(brand-400 xs)
+        font-semibold
+        relative
+        opacity-100
+        rounded-xl
+        [corner-shape:squircle]
+        shadow-[var(--shadow-btn),var(--shadow-outline),var(--shadow-surface)]
+        before:(content-[''] pointer-events-none absolute inset-0 rounded-[inherit] [corner-shape:inherit] border border-transparent bg-gradient-to-r from-white/5 via-white/20 to-white/5 [mask:linear-gradient(white_0_0)_padding-box_exclude,linear-gradient(white_0_0)])
+        scale-100
+        translate-y-0
+      ;
+    }
     .tippy-content { @apply py-1 px-2 relative z-[1]; }
   }
 `
@@ -153,12 +167,12 @@ document.addEventListener('alpine:init', () => {
   // tooltip
   // magic: @focus="$tooltip('some tooltip')"
   Alpine.magic('tooltip', el => message => {
-    let instance = tippy(el, { content: message })
+    let instance = tippy(el, { content: message, duration: 100 })
     instance.show()
   });
   // directive: x-tooltip="'some tooltip'"
   Alpine.directive('tooltip', (el, { expression }, { evaluate }) => {
-    tippy(el, { content: evaluate(expression) })
+    tippy(el, { content: evaluate(expression), duration: 100 })
   });
 });
 
