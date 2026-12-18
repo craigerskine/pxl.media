@@ -6,8 +6,8 @@
 {%- set __game = 'mx-auto mb-8 px-4 w-full max-w-xs flex relative hover:z-20 focus-within:z-20 lg:mx-0' -%}
 {%- set __box = 'surface group w-full bg-base-950/30 flex-(& wrap) rounded-xl' -%}
 {%- set __box_cover = 'pt-px px-px w-full h-20 flex relative overflow-hidden' -%}
-{%- set __box_cover_img = 'w-full h-full bg-surface object-(cover center) rounded-xl [corner-shape:squircle] brightness-50 transition group-hover:brightness-100' -%}
-{%- set __box_logo = 'w-full flex items-end justify-end absolute top-px bottom-0 right-px z-10 before:(w-1/2 bg-gradient-to-l from-base-950/90 via-base-950/90 block absolute inset-y-0 right-0 rounded-r-xl [corner-shape:squircle])' -%}
+{%- set __box_cover_img = 'w-full h-full bg-surface object-(cover center) rounded-xl corner-squircle brightness-50 transition group-hover:brightness-100' -%}
+{%- set __box_logo = 'w-full flex items-end justify-end absolute top-px bottom-0 right-px z-10 before:(w-1/2 bg-gradient-to-l from-base-950/90 via-base-950/90 block absolute inset-y-0 right-0 rounded-r-xl corner-squircle)' -%}
 {%- set __box_logo_link = 'px-2 h-11 text-base-200/75 flex items-center relative transition hover:(text-base-50) focus-visible:(-outline-offset-2)' -%}
 {%- set __box_logo_img = 'w-[80px] h-auto fill-current' -%}
 {%- set __details = 'w-full flex relative' -%}
@@ -21,7 +21,7 @@
 {%- set __genres_link = 'text-lg flex items-center justify-center relative transition hover:(text-base-50 z-10) after:(w-11 aspect-square absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2)' -%}
 {%- set __tags = 'flex items-center gap-3' -%}
 {%- set __tag = 'text-lg flex items-center justify-center relative opacity-50 hover:(z-10) after:(w-11 aspect-square absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2)' -%}
-{%- set __pending = 'w-2 h-2 ring-(1 inset brand-900/75) bg-current text-brand-500 cursor-pointer absolute top-2 right-2 z-10 rounded [corner-shape:squircle] before:(ring-(2 current) absolute inset-0 pointer-events-none rounded [corner-shape:inherit] animate-ping) after:(w-11 aspect-square absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2)' -%}
+{%- set __pending = 'w-2 h-2 ring-(1 inset brand-900/75) bg-current text-brand-500 cursor-pointer absolute top-2 right-2 z-10 rounded corner-squircle before:(ring-(2 current) absolute inset-0 pointer-events-none rounded [corner-shape:inherit] animate-ping) after:(w-11 aspect-square absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2)' -%}
 
 {#-
   *** DEFAULT ***

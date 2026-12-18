@@ -64,6 +64,7 @@ install({
   },
   rules: [
     ['text-wrap-(unset|wrap|nowrap|balance)', 'textWrap'],
+    ['corner-(bevel|notch|round|scoop|square|squircle)', 'cornerShape'],
     ['bg-gradient-radial', 'bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))]'],
     ['bg-gradient-conic', 'bg-[conic-gradient(from_180deg,var(--tw-gradient-stops))]'],
     ['bg-close', { 'background-image': 'url("data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' width=\'1em\' height=\'1em\' fill=\'rgba(128,128,128,1)\'><g><path d=\'M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z\' /></g></svg>")', }],
@@ -79,12 +80,12 @@ injectGlobal`
     --ease-bounce: linear( 0, 0.004, 0.016, 0.035, 0.062, 0.098, 0.141 11.4%, 0.25, 0.39, 0.562, 0.764, 1 30.3%, 0.847 34.8%, 0.787, 0.737, 0.699, 0.672, 0.655, 0.65, 0.656, 0.672, 0.699, 0.738, 0.787, 0.847 61.7%, 1 66.2%, 0.946, 0.908, 0.885 74.2%, 0.879, 0.878, 0.879, 0.885 79.5%, 0.908, 0.946, 1 87.4%, 0.981, 0.968, 0.96, 0.957, 0.96, 0.968, 0.981, 1);
   }
   @layer base {
-    :focus-visible { @apply outline-(& 2 current offset-1) rounded-sm [corner-shape:squircle]; }
+    :focus-visible { @apply outline-(& 2 current offset-1) rounded-sm corner-squircle; }
     .surface {
       @apply
         bg-surface/30
         relative
-        [corner-shape:squircle]
+        corner-squircle
         bg-gradient-to-b
         from-white/5
         shadow-[var(--shadow-btn),var(--shadow-outline),var(--shadow-surface)]
@@ -129,7 +130,7 @@ injectGlobal`
         relative
         opacity-100
         rounded-xl
-        [corner-shape:squircle]
+        corner-squircle
         shadow-[var(--shadow-btn),var(--shadow-outline),var(--shadow-surface)]
         before:(content-[''] pointer-events-none absolute inset-0 rounded-[inherit] [corner-shape:inherit] border border-transparent bg-gradient-to-r from-white/5 via-white/20 to-white/5 [mask:linear-gradient(white_0_0)_padding-box_exclude,linear-gradient(white_0_0)])
         scale-100
