@@ -46,7 +46,7 @@ permalink: /platform/
         <b class="font-normal uppercase">Systems</b>
       {%- endif -%}
     {%- endset -%}
-    {{- category(title=item.data.title,svg_title=item.data.title,subtext=sub,url='/platform/'+ item.data.page.fileSlug +'/',fg_img=item.data.logo) -}}
+    {{- category(title=item.data.title,svg_title=item.data.title,subtext=sub,url='/platform/'+ item.data.page.fileSlug +'/',fg_img=item.data.logo,color=item.data.color) -}}
   {%- endif -%}
 {%- endfor -%}
 </ul>
